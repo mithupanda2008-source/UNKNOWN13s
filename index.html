@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNKNOWN13s</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background-color: #fce4ec;
+            font-family: 'Quicksand', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.6);
+            width: 100%;
+            max-width: 500px;
+            z-index: 10;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #4a4a4a;
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column; /* Stack vertically to prevent overlap */
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+            min-height: 150px; /* Provides space for growth */
+            transition: all 0.3s ease;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-weight: 700;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            max-width: 100%; /* Keeps button inside card */
+            box-sizing: border-box;
+        }
+
+        #yesBtn {
+            background-color: #e63946;
+            color: white;
+            font-size: 1.1rem;
+            order: 1; /* Keeps Yes on top */
+        }
+
+        #noBtn {
+            background-color: #74c69d;
+            color: white;
+            font-size: 1.1rem;
+            order: 2; /* Keeps No below */
+        }
+
+        .gif-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        #main-gif {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <h1 id="question">Hello sunhafsashine, think we can be mutuals on insta?</h1>
+
+        <div class="button-group" id="btnWrapper">
+            <button id="yesBtn">YES</button>
+            <button id="noBtn">NO</button>
+        </div>
+
+        <div class="gif-container">
+            <img id="main-gif" src="https://i.pinimg.com/originals/a7/9f/ba/a79fba6809c44d32f05fa8225d167c9d.gif" alt="Rabbit GIF">
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('main-card');
+        
+        const messages = [
+            "huh? are you sure?",
+            "REALLY?",
+            "really sureee?",
+            "just think about it",
+            "If you say no i'll be sad",
+            "i will be very sad"
+        ];
+
+        let messageIndex = 0;
+        let yesScale = 1;
+
+        noBtn.addEventListener('click', () => {
+            if (messageIndex < messages.length) {
+                noBtn.innerText = messages[messageIndex];
+                
+                // Increase scale while maintaining layout
+                yesScale += 0.2; 
+                yesBtn.style.transform = `scale(${yesScale})`;
+                
+                // Push content further away as it grows
+                document.getElementById('btnWrapper').style.gap = `${15 + (yesScale * 10)}px`;
+                
+                messageIndex++;
+            } else {
+                noBtn.style.display = 'none';
+                yesBtn.style.transform = 'scale(1)'; 
+                yesBtn.style.width = '100%';
+                yesBtn.style.height = '100px';
+                yesBtn.style.fontSize = '1.8rem';
+                yesBtn.innerText = "YES! ❤️";
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainCard.innerHTML = `
+                <h1 style="color: #e63946; font-size: 2rem;">YAY! ❤️</h1>
+                <img src="https://i.pinimg.com/originals/2d/11/90/2d1190ef23ed9f21cd4e3b1bd3e688c8.gif" style="width:100%; max-width:250px; border-radius:20px;">
+                <p style="margin-top:20px; font-size: 1.4rem;">Knew you would say YES!!</p>
+            `;
+            document.body.style.backgroundColor = "#ffb6c1";
+        });
+    </script>
+</body>
+</html>
